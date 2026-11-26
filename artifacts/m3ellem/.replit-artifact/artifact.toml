@@ -1,0 +1,24 @@
+kind = "mobile"
+previewPath = "/m3ellem/"
+title = "M3ellem"
+description = "A mobile marketplace that helps people in Morocco find trusted local craftsmen, compare services, and contact them directly by phone or WhatsApp."
+version = "1.0.0"
+id = "artifacts/m3ellem"
+router = "expo-domain"
+
+[[services]]
+name = "expo"
+ensurePreviewReachable = "/status"
+paths = [ "/m3ellem/" ]
+localPort = 25472
+
+[services.development]
+run = "pnpm --filter @workspace/m3ellem run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/m3ellem", "run", "build" ]
+run = [ "pnpm", "--filter", "@workspace/m3ellem", "run", "serve" ]
+
+[services.env]
+PORT = "25472"
+BASE_PATH = "/m3ellem/"
